@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 100% 97%;
+    --foreground: 340 50% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 340 50% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 50% 20%;
+    --primary: 350 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 170 70% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 45 100% 70%;
+    --muted-foreground: 340 50% 40%;
+    --accent: 270 70% 70%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 50% 85%;
+    --input: 30 50% 85%;
+    --ring: 350 85% 55%;
+    --radius: 1rem;
+
+    /* Carry addition specific */
+    --ones-col: 270 70% 65%;
+    --tens-col: 200 70% 55%;
+    --carry-col: 15 90% 55%;
+    --result-col: 145 70% 50%;
+
+    --gradient-rainbow: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 25%, #4ECDC4 50%, #74B9FF 75%, #A29BFE 100%);
+    --gradient-coral-sunset: linear-gradient(135deg, #FF6B6B 0%, #FF8E72 100%);
+    --gradient-mint-fresh: linear-gradient(135deg, #4ECDC4 0%, #44E5DB 100%);
+    --gradient-sunny: linear-gradient(135deg, #FFE66D 0%, #FFD93D 100%);
+    --gradient-lavender: linear-gradient(135deg, #A29BFE 0%, #B8B5FF 100%);
+
+    --shadow-bubble: 0 10px 30px -5px rgba(255, 107, 107, 0.3);
+    --shadow-float: 0 20px 40px -10px rgba(78, 205, 196, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+/* Rainbow text */
+.rainbow-text {
+  background: linear-gradient(135deg, #FF6B6B, #FFE66D, #4ECDC4, #74B9FF, #A29BFE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Bubble background decorations */
+.bubble {
+  @apply absolute rounded-full opacity-60;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+}
+
+/* ===================== Vertical Addition Styles ===================== */
+
+/* The digit cell in vertical addition */
+.digit-cell {
+  @apply relative inline-flex items-center justify-center rounded-2xl font-black transition-all duration-500;
+  width: 72px;
+  height: 80px;
+  font-size: 2.5rem;
+}
+
+.digit-cell-ones {
+  background: linear-gradient(135deg, hsl(var(--ones-col)), hsl(270 60% 75%));
+  color: #fff;
+}
+
+.digit-cell-tens {
+  background: linear-gradient(135deg, hsl(var(--tens-col)), hsl(210 60% 65%));
+  color: #fff;
+}
+
+.digit-cell-carry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, hsl(var(--carry-col)), hsl(25 85% 60%));
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.digit-cell-result {
+  background: linear-gradient(135deg, hsl(var(--result-col)), hsl(160 65% 55%));
+  color: #fff;
+}
+
+.digit-cell-empty {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  border: 3px dashed hsl(var(--border));
+}
+
+.digit-cell-highlight {
+  box-shadow: 0 0 0 4px rgba(255, 230, 109, 0.8), 0 0 25px rgba(255, 230, 109, 0.5);
+}
+
+/* Operator in vertical addition */
+.vertical-operator {
+  @apply inline-flex items-center justify-center font-black text-2xl;
+  width: 40px;
+  height: 80px;
+  color: hsl(var(--primary));
+}
+
+/* The horizontal line in vertical addition */
+.vertical-line {
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4);
+}
+
+/* Step explanation bubble */
+.step-bubble {
+  @apply relative px-6 py-3 rounded-2xl font-bold text-center;
+  background: linear-gradient(135deg, #FFF5E6, #FFE8F0);
+  border: 2px solid #FFD4A8;
+  color: #8B5A2B;
+  font-size: 1.1rem;
+}
+
+.step-bubble::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #FFD4A8;
+}
+
+/* ===================== Button Styles ===================== */
+
+.btn-primary {
+  @apply px-8 py-4 rounded-2xl font-bold text-xl shadow-lg transition-all duration-300;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E72 100%);
+  color: #fff;
+}
+.btn-primary:hover {
+  @apply transform scale-105;
+  box-shadow: 0 10px 30px -5px rgba(255, 107, 107, 0.5);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-2xl font-bold text-lg shadow-lg transition-all duration-300;
+  background: linear-gradient(135deg, #4ECDC4 0%, #44E5DB 100%);
+  color: #fff;
+}
+.btn-secondary:hover {
+  @apply transform scale-105;
+  box-shadow: 0 10px 30px -5px rgba(78, 205, 196, 0.5);
+}
+
+.btn-step {
+  @apply px-6 py-3 rounded-2xl font-bold text-lg shadow-md transition-all duration-300;
+  background: linear-gradient(135deg, #A29BFE 0%, #B8B5FF 100%);
+  color: #fff;
+}
+.btn-step:hover {
+  @apply transform scale-105;
+  box-shadow: 0 8px 25px -5px rgba(162, 155, 254, 0.5);
+}
+
+/* ===================== Step Card ===================== */
+
+.step-card {
+  @apply relative bg-white rounded-3xl p-6 shadow-lg border-4 border-dashed transition-all duration-300;
+  border-color: hsl(var(--border));
+}
+
+.step-card-active {
+  @apply border-solid;
+  border-color: #FF6B6B;
+  box-shadow: 0 0 30px rgba(255, 107, 107, 0.2);
+}
+
+.step-card-complete {
+  @apply border-solid;
+  border-color: #4ECDC4;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-4 rounded-full overflow-hidden;
+  background: hsl(var(--muted));
+}
+
+.progress-fill {
+  @apply h-full rounded-full transition-all duration-500;
+  background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4);
+}
+
+/* ===================== Animations ===================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes carry-fly {
+  0% { transform: translateY(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-40px) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-70px) scale(1); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 230, 109, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(255, 230, 109, 0.8); }
+}
+
+@keyframes happy-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.1); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-bounce-in { animation: bounce-in 0.5s ease-out; }
+.animate-slide-up { animation: slide-up 0.6s ease-out both; }
+.animate-carry-fly { animation: carry-fly 0.8s ease-out forwards; }
+.animate-pulse-glow { animation: pulse-glow 1.5s ease-in-out infinite; }
+.animate-happy-bounce { animation: happy-bounce 0.6s ease-in-out infinite; }
+
+/* Number pad for practice */
+.numpad-btn {
+  @apply inline-flex items-center justify-center rounded-2xl font-bold text-2xl shadow transition-all duration-200;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #f0f0f5, #e8e8f0);
+  color: #444;
+}
+.numpad-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+.numpad-btn:active {
+  transform: scale(0.95);
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: confetti-fall 3s linear forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: hsl(var(--muted)); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 4px; }
